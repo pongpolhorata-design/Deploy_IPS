@@ -1,12 +1,12 @@
-# 🛡️ Deploy_IPS — Nmap Port Scan IPS
+# Deploy_IPS — Nmap Port Scan IPS
 
 ระบบป้องกันการบุกรุก (Intrusion Prevention System) ขนาดเล็กสำหรับ Windows ที่ตรวจจับการสแกนพอร์ต (เช่น Nmap) แบบ Real-time, **บล็อก IP ผู้โจมตีอัตโนมัติด้วย Windows Firewall** และส่งอีเมลแจ้งเตือนผู้ดูแลระบบ พร้อม Dashboard บนเว็บ
 
-> ⚠️ โปรเจกต์นี้จัดทำเพื่อการศึกษาในสภาพแวดล้อมทดลอง (Lab) เท่านั้น ไม่ควรใช้แทน IPS/Firewall ระดับ Production
+> โปรเจกต์นี้จัดทำเพื่อการศึกษาในสภาพแวดล้อมทดลอง (Lab) เท่านั้น ไม่ควรใช้แทน IPS/Firewall ระดับ Production
 
 ---
 
-## ✨ ความสามารถ
+## ความสามารถ
 
 - **ตรวจจับ Port Scan** — ดักจับแพ็กเก็ต TCP ขาเข้าด้วย Scapy แล้วนับจำนวนพอร์ตปลายทางที่แต่ละ IP พยายามเชื่อมต่อ เมื่อเกินค่า `THRESHOLD` จะถือว่าเป็นการสแกน
 - **ระบุพอร์ตอันตราย** — ไฮไลต์เมื่อมีการสแกนพอร์ตสำคัญ
@@ -23,7 +23,7 @@
 - **แจ้งเตือนทางอีเมล** — ส่งอีเมลผ่าน Gmail SMTP ไปยังอีเมลที่ลงทะเบียนไว้บน Dashboard
 - **Web Dashboard** — แสดงรายการแจ้งเตือนอัปเดตทุก 2 วินาที, สถานะการเชื่อมต่อ, สรุปจำนวน IP ที่ถูกบล็อก
 
-## 🧱 โครงสร้างโปรเจกต์
+## โครงสร้างโปรเจกต์
 
 ```
 Deploy_IPS/
@@ -38,7 +38,7 @@ Deploy_IPS/
 
 > `detector.exe` (ไฟล์ build ด้วย PyInstaller) และตัวติดตั้ง Npcap **ไม่ถูกเก็บใน repo** — ดู [ความปลอดภัย](#-ความปลอดภัย)
 
-## 📋 ความต้องการของระบบ
+## ความต้องการของระบบ
 
 - Windows 10/11
 - [Npcap](https://npcap.com/#download) — ติดตั้งโดยเลือก *"WinPcap API-compatible Mode"*
@@ -66,7 +66,7 @@ SENDER_EMAIL = os.environ["IPS_SENDER_EMAIL"]
 APP_PASSWORD = os.environ["IPS_APP_PASSWORD"]
 ```
 
-## 🚀 การใช้งาน
+## การใช้งาน
 
 **รันจากซอร์สโค้ด** (PowerShell แบบ Run as Administrator)
 
@@ -86,7 +86,7 @@ pip install pyinstaller
 pyinstaller --onefile --add-data "templates;templates" --add-data "static;static" detector.py
 ```
 
-## 🧪 การทดสอบ
+## การทดสอบ
 
 จากเครื่องอื่นในเครือข่าย Lab เดียวกัน:
 
@@ -102,7 +102,7 @@ Dashboard จะแสดง IP ผู้สแกนพร้อมสถาน
 netsh advfirewall firewall delete rule name="Block_Attacker_<IP>"
 ```
 
-## 🔌 API
+## API
 
 | Method | Endpoint | Body | คำอธิบาย |
 |---|---|---|---|
@@ -111,13 +111,13 @@ netsh advfirewall firewall delete rule name="Block_Attacker_<IP>"
 | POST | `/api/register_email` | `{"email": "..."}` | ลงทะเบียนอีเมลรับแจ้งเตือน |
 | POST | `/api/logout_email` | `{"email": "..."}` | ยกเลิกการรับแจ้งเตือน |
 
-## 🔒 ความปลอดภัย
+## ความปลอดภัย
 
 - **อย่า commit รหัสผ่าน / App Password ลงในโค้ดหรือไฟล์ exe** — ไฟล์ exe ที่ build ด้วย PyInstaller แตกไฟล์ดูค่าคงที่ข้างในได้ง่าย ให้ใช้ Environment Variables ตามหัวข้อการตั้งค่า
 - Server ฟังที่ `0.0.0.0:5000` ทำให้ทุกเครื่องในเครือข่ายเปิด Dashboard และเพิ่ม/ลบอีเมลได้โดยไม่ต้องยืนยันตัวตน หากไม่จำเป็นให้เปลี่ยนเป็น `127.0.0.1`
 - ไม่แจกจ่ายตัวติดตั้ง Npcap ใน repo เนื่องจากเงื่อนไขลิขสิทธิ์ของ Npcap ให้ดาวน์โหลดจากเว็บไซต์ทางการ
 - IP ที่ถูกปลอมแปลง (spoofed) อาจทำให้ระบบบล็อก IP ของผู้บริสุทธิ์ได้ ควรตั้ง whitelist สำหรับ Gateway / DNS / เครื่องสำคัญ
 
-## 🛠️ เทคโนโลยี
+## เทคโนโลยี
 
 Python · Flask · Scapy · Npcap · Windows Firewall (`netsh`) · Gmail SMTP · HTML/CSS/JavaScript
