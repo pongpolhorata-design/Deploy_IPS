@@ -1,0 +1,17 @@
+# Npcap installer: its license does not allow redistribution
+npcap-*.exe
+
+# Build output (PyInstaller) - contains embedded credentials, never commit
+*.exe
+build/
+dist/
+*.spec
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets
+.env
